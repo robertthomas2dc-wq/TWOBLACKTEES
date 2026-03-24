@@ -1,0 +1,677 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TWOBLACKTEES | Custom Designs. Real Style.</title>
+  <style>
+    /* ── Reset & Variables ── */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --gold:    #C9A84C;
+      --gold-lt: #F0C455;
+      --black:   #0A0A0A;
+      --dark:    #141414;
+      --mid:     #1E1E1E;
+      --card:    #242424;
+      --border:  #2E2E2E;
+      --white:   #F5F5F5;
+      --muted:   #9A9A9A;
+      --radius:  8px;
+      --shadow:  0 4px 24px rgba(0,0,0,0.5);
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+      background: var(--black);
+      color: var(--white);
+      line-height: 1.6;
+    }
+
+    /* ── Utility ── */
+    .gold      { color: var(--gold); }
+    .section   { padding: 80px 20px; }
+    .container { max-width: 1100px; margin: 0 auto; }
+    .section-title {
+      font-size: clamp(1.8rem, 4vw, 2.6rem);
+      font-weight: 800;
+      text-align: center;
+      margin-bottom: 12px;
+      letter-spacing: 1px;
+    }
+    .section-sub {
+      text-align: center;
+      color: var(--muted);
+      margin-bottom: 52px;
+      font-size: 1.05rem;
+    }
+
+    /* ── Nav ── */
+    nav {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(10,10,10,0.95);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+      padding: 14px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .nav-logo {
+      font-size: 1.3rem;
+      font-weight: 900;
+      letter-spacing: 2px;
+      color: var(--gold);
+      text-decoration: none;
+    }
+    .nav-links {
+      display: flex;
+      gap: 28px;
+      list-style: none;
+    }
+    .nav-links a {
+      color: var(--white);
+      text-decoration: none;
+      font-size: 0.9rem;
+      font-weight: 600;
+      letter-spacing: 0.5px;
+      transition: color 0.2s;
+    }
+    .nav-links a:hover { color: var(--gold); }
+
+    /* Hamburger */
+    .hamburger {
+      display: none;
+      flex-direction: column;
+      gap: 5px;
+      background: none;
+      border: none;
+      cursor: pointer;
+      padding: 4px;
+    }
+    .hamburger span {
+      display: block;
+      width: 24px;
+      height: 2px;
+      background: var(--white);
+      border-radius: 2px;
+      transition: 0.3s;
+    }
+    .hamburger.open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+    .hamburger.open span:nth-child(2) { opacity: 0; }
+    .hamburger.open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+    .mobile-menu {
+      display: none;
+      flex-direction: column;
+      gap: 0;
+      background: var(--dark);
+      border-bottom: 1px solid var(--border);
+      overflow: hidden;
+      max-height: 0;
+      transition: max-height 0.35s ease;
+    }
+    .mobile-menu.open { max-height: 300px; }
+    .mobile-menu a {
+      color: var(--white);
+      text-decoration: none;
+      font-size: 1rem;
+      font-weight: 600;
+      padding: 14px 24px;
+      border-bottom: 1px solid var(--border);
+      transition: background 0.2s, color 0.2s;
+    }
+    .mobile-menu a:hover { background: var(--mid); color: var(--gold); }
+
+    /* ── Hero ── */
+    #hero {
+      background: linear-gradient(160deg, var(--dark) 0%, var(--black) 60%);
+      padding: 110px 20px 90px;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+    #hero::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(ellipse 80% 60% at 50% 0%, rgba(201,168,76,0.12) 0%, transparent 70%);
+      pointer-events: none;
+    }
+    .hero-badge {
+      display: inline-block;
+      background: rgba(201,168,76,0.15);
+      border: 1px solid rgba(201,168,76,0.4);
+      color: var(--gold-lt);
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 2.5px;
+      text-transform: uppercase;
+      padding: 6px 16px;
+      border-radius: 50px;
+      margin-bottom: 28px;
+    }
+    .hero-title {
+      font-size: clamp(3.2rem, 10vw, 7rem);
+      font-weight: 900;
+      letter-spacing: 4px;
+      line-height: 1;
+      background: linear-gradient(135deg, #fff 30%, var(--gold-lt) 70%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      margin-bottom: 20px;
+    }
+    .hero-tagline {
+      font-size: clamp(1.1rem, 3vw, 1.55rem);
+      color: var(--muted);
+      letter-spacing: 1.5px;
+      margin-bottom: 42px;
+      font-style: italic;
+    }
+    .hero-tagline span { color: var(--gold); font-style: normal; font-weight: 700; }
+    .btn {
+      display: inline-block;
+      padding: 14px 36px;
+      border-radius: var(--radius);
+      font-size: 1rem;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+      text-decoration: none;
+      transition: transform 0.2s, box-shadow 0.2s, background 0.2s;
+      cursor: pointer;
+    }
+    .btn-gold {
+      background: linear-gradient(135deg, var(--gold) 0%, var(--gold-lt) 100%);
+      color: var(--black);
+      border: none;
+      box-shadow: 0 4px 20px rgba(201,168,76,0.35);
+    }
+    .btn-gold:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 30px rgba(201,168,76,0.5);
+    }
+    .btn-outline {
+      background: transparent;
+      color: var(--white);
+      border: 2px solid var(--border);
+      margin-left: 12px;
+    }
+    .btn-outline:hover { border-color: var(--gold); color: var(--gold); transform: translateY(-2px); }
+    .hero-divider {
+      width: 60px;
+      height: 3px;
+      background: linear-gradient(90deg, var(--gold), transparent);
+      margin: 56px auto 0;
+      border-radius: 2px;
+    }
+
+    /* ── Services ── */
+    #services { background: var(--dark); }
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 20px;
+    }
+    .service-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 36px 24px;
+      text-align: center;
+      transition: border-color 0.25s, transform 0.25s, box-shadow 0.25s;
+      position: relative;
+      overflow: hidden;
+    }
+    .service-card::after {
+      content: '';
+      position: absolute;
+      bottom: 0; left: 0; right: 0;
+      height: 3px;
+      background: linear-gradient(90deg, var(--gold), var(--gold-lt));
+      transform: scaleX(0);
+      transition: transform 0.3s;
+    }
+    .service-card:hover { border-color: var(--gold); transform: translateY(-4px); box-shadow: var(--shadow); }
+    .service-card:hover::after { transform: scaleX(1); }
+    .service-icon {
+      font-size: 2.6rem;
+      margin-bottom: 18px;
+      display: block;
+    }
+    .service-card h3 {
+      font-size: 1.15rem;
+      font-weight: 700;
+      margin-bottom: 10px;
+      color: var(--gold-lt);
+    }
+    .service-card p { color: var(--muted); font-size: 0.92rem; line-height: 1.55; }
+
+    /* ── Gallery ── */
+    #gallery { background: var(--black); }
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 16px;
+    }
+    .gallery-item {
+      background: var(--card);
+      border: 2px dashed var(--border);
+      border-radius: var(--radius);
+      aspect-ratio: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      color: var(--muted);
+      font-size: 0.9rem;
+      transition: border-color 0.2s, background 0.2s;
+      cursor: pointer;
+      position: relative;
+      overflow: hidden;
+    }
+    .gallery-item:hover { border-color: var(--gold); background: var(--mid); }
+    .gallery-item .plus-icon {
+      width: 48px; height: 48px;
+      border-radius: 50%;
+      border: 2px solid var(--border);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.6rem;
+      color: var(--gold);
+      transition: border-color 0.2s, background 0.2s;
+    }
+    .gallery-item:hover .plus-icon { border-color: var(--gold); background: rgba(201,168,76,0.1); }
+    .gallery-note {
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.85rem;
+      margin-top: 24px;
+      font-style: italic;
+    }
+
+    /* ── Order Form ── */
+    #order { background: var(--dark); }
+    .form-wrapper {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 48px 40px;
+      max-width: 720px;
+      margin: 0 auto;
+      box-shadow: var(--shadow);
+    }
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+    }
+    .form-group { display: flex; flex-direction: column; gap: 7px; }
+    .form-group.full { grid-column: 1 / -1; }
+    label {
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--gold-lt);
+      letter-spacing: 0.5px;
+      text-transform: uppercase;
+    }
+    input, select, textarea {
+      background: var(--mid);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      color: var(--white);
+      font-size: 0.97rem;
+      padding: 12px 14px;
+      outline: none;
+      transition: border-color 0.2s, box-shadow 0.2s;
+      width: 100%;
+      font-family: inherit;
+    }
+    input::placeholder, textarea::placeholder { color: #555; }
+    select option { background: var(--mid); }
+    input:focus, select:focus, textarea:focus {
+      border-color: var(--gold);
+      box-shadow: 0 0 0 3px rgba(201,168,76,0.15);
+    }
+    textarea { resize: vertical; min-height: 110px; }
+    .form-submit {
+      margin-top: 10px;
+      width: 100%;
+      padding: 16px;
+      font-size: 1.05rem;
+      letter-spacing: 1px;
+    }
+    .form-note {
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.82rem;
+      margin-top: 14px;
+    }
+    .success-msg {
+      display: none;
+      background: rgba(201,168,76,0.12);
+      border: 1px solid var(--gold);
+      border-radius: var(--radius);
+      color: var(--gold-lt);
+      padding: 16px;
+      text-align: center;
+      font-weight: 600;
+      margin-top: 16px;
+    }
+
+    /* ── Contact ── */
+    #contact {
+      background: var(--black);
+      text-align: center;
+      padding: 80px 20px;
+      border-top: 1px solid var(--border);
+    }
+    .contact-card {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 40px 60px;
+      margin-bottom: 32px;
+    }
+    .contact-label { font-size: 0.8rem; color: var(--muted); letter-spacing: 2px; text-transform: uppercase; }
+    .contact-phone {
+      font-size: clamp(1.8rem, 5vw, 2.4rem);
+      font-weight: 800;
+      color: var(--gold);
+      letter-spacing: 2px;
+      text-decoration: none;
+    }
+    .contact-phone:hover { color: var(--gold-lt); }
+    .contact-email {
+      font-size: 1rem;
+      color: var(--muted);
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+    .contact-email:hover { color: var(--gold); }
+    .contact-tagline {
+      color: var(--muted);
+      font-size: 0.95rem;
+      max-width: 400px;
+      margin: 0 auto 0;
+    }
+
+    /* ── Footer ── */
+    footer {
+      background: var(--dark);
+      border-top: 1px solid var(--border);
+      padding: 28px 20px;
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.82rem;
+    }
+    footer strong { color: var(--gold); }
+
+    /* ── Scroll reveal animation ── */
+    .reveal {
+      opacity: 0;
+      transform: translateY(28px);
+      transition: opacity 0.55s ease, transform 0.55s ease;
+    }
+    .reveal.visible { opacity: 1; transform: none; }
+
+    /* ── Mobile ── */
+    @media (max-width: 768px) {
+      .nav-links { display: none; }
+      .hamburger { display: flex; }
+      .mobile-menu { display: flex; }
+      .form-grid { grid-template-columns: 1fr; }
+      .form-group.full { grid-column: 1; }
+      .form-wrapper { padding: 32px 20px; }
+      .contact-card { padding: 32px 24px; }
+      .btn-outline { margin-left: 0; margin-top: 12px; }
+      .hero-cta { display: flex; flex-direction: column; align-items: center; gap: 12px; }
+    }
+    @media (max-width: 480px) {
+      .section { padding: 60px 16px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ── Nav ── -->
+  <nav>
+    <a class="nav-logo" href="#hero">TWOBLACKTEES</a>
+    <ul class="nav-links">
+      <li><a href="#services">Services</a></li>
+      <li><a href="#gallery">Gallery</a></li>
+      <li><a href="#order">Order</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+    <button class="hamburger" id="hamburger" aria-label="Toggle menu">
+      <span></span><span></span><span></span>
+    </button>
+  </nav>
+  <div class="mobile-menu" id="mobileMenu">
+    <a href="#services" onclick="closeMobile()">Services</a>
+    <a href="#gallery" onclick="closeMobile()">Gallery</a>
+    <a href="#order" onclick="closeMobile()">Order</a>
+    <a href="#contact" onclick="closeMobile()">Contact</a>
+  </div>
+
+  <!-- ── Hero ── -->
+  <section id="hero">
+    <div class="container">
+      <div class="hero-badge">Custom Apparel &amp; HTV Designs</div>
+      <h1 class="hero-title">TWOBLACKTEES</h1>
+      <p class="hero-tagline"><span>Custom Designs.</span> Real Style.</p>
+      <div class="hero-cta">
+        <a href="#order" class="btn btn-gold">Get a Quote</a>
+        <a href="#services" class="btn btn-outline">See What We Do</a>
+      </div>
+      <div class="hero-divider"></div>
+    </div>
+  </section>
+
+  <!-- ── Services ── -->
+  <section id="services" class="section">
+    <div class="container">
+      <h2 class="section-title reveal">What We <span class="gold">Offer</span></h2>
+      <p class="section-sub reveal">Quality custom apparel made to order — for individuals, groups, schools, and teams.</p>
+      <div class="services-grid">
+        <div class="service-card reveal">
+          <span class="service-icon">👕</span>
+          <h3>Custom T-Shirts</h3>
+          <p>Your design, your colors, your vibe. We print on premium tees built to last and look great.</p>
+        </div>
+        <div class="service-card reveal">
+          <span class="service-icon">🧥</span>
+          <h3>Custom Hoodies</h3>
+          <p>Cozy meets custom. Pullover or zip-up, we deliver hoodies that make a statement.</p>
+        </div>
+        <div class="service-card reveal">
+          <span class="service-icon">✂️</span>
+          <h3>HTV Vinyl Designs</h3>
+          <p>Heat transfer vinyl cut with precision — bold, clean designs that hold up wash after wash.</p>
+        </div>
+        <div class="service-card reveal">
+          <span class="service-icon">🏫</span>
+          <h3>School &amp; Team Apparel</h3>
+          <p>Spirit wear, uniforms, and group orders done right. Bulk pricing available for teams and organizations.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── Gallery ── -->
+  <section id="gallery" class="section">
+    <div class="container">
+      <h2 class="section-title reveal">Our <span class="gold">Work</span></h2>
+      <p class="section-sub reveal">Photos coming soon — check back to see the latest designs fresh off the press.</p>
+      <div class="gallery-grid">
+        <div class="gallery-item reveal">
+          <div class="plus-icon">+</div>
+          <span>Photo Coming Soon</span>
+        </div>
+        <div class="gallery-item reveal">
+          <div class="plus-icon">+</div>
+          <span>Photo Coming Soon</span>
+        </div>
+        <div class="gallery-item reveal">
+          <div class="plus-icon">+</div>
+          <span>Photo Coming Soon</span>
+        </div>
+        <div class="gallery-item reveal">
+          <div class="plus-icon">+</div>
+          <span>Photo Coming Soon</span>
+        </div>
+        <div class="gallery-item reveal">
+          <div class="plus-icon">+</div>
+          <span>Photo Coming Soon</span>
+        </div>
+        <div class="gallery-item reveal">
+          <div class="plus-icon">+</div>
+          <span>Photo Coming Soon</span>
+        </div>
+      </div>
+      <p class="gallery-note reveal">To add photos: replace the gallery-item divs with &lt;img&gt; tags pointing to your image files.</p>
+    </div>
+  </section>
+
+  <!-- ── Order Form ── -->
+  <section id="order" class="section">
+    <div class="container">
+      <h2 class="section-title reveal">Place an <span class="gold">Order</span></h2>
+      <p class="section-sub reveal">Fill out the form below and we'll get back to you with pricing and details.</p>
+      <div class="form-wrapper reveal">
+        <form id="orderForm" novalidate>
+          <div class="form-grid">
+            <div class="form-group">
+              <label for="name">Full Name *</label>
+              <input type="text" id="name" name="name" placeholder="Jane Smith" required />
+            </div>
+            <div class="form-group">
+              <label for="email">Email Address *</label>
+              <input type="email" id="email" name="email" placeholder="jane@example.com" required />
+            </div>
+            <div class="form-group">
+              <label for="phone">Phone Number</label>
+              <input type="tel" id="phone" name="phone" placeholder="(555) 000-0000" />
+            </div>
+            <div class="form-group">
+              <label for="item">Item Type *</label>
+              <select id="item" name="item" required>
+                <option value="" disabled selected>Select an item</option>
+                <option>Custom T-Shirt</option>
+                <option>Custom Hoodie</option>
+                <option>HTV Vinyl Design</option>
+                <option>School / Team Apparel</option>
+                <option>Other / Mixed Order</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="size">Shirt Size</label>
+              <select id="size" name="size">
+                <option value="" disabled selected>Select a size</option>
+                <option>XS</option>
+                <option>S</option>
+                <option>M</option>
+                <option>L</option>
+                <option>XL</option>
+                <option>2XL</option>
+                <option>3XL</option>
+                <option>4XL</option>
+                <option>Mixed / Multiple Sizes</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="quantity">Quantity *</label>
+              <input type="number" id="quantity" name="quantity" placeholder="e.g. 12" min="1" required />
+            </div>
+            <div class="form-group full">
+              <label for="design">Design Description *</label>
+              <textarea id="design" name="design" placeholder="Describe your design idea — colors, text, artwork, placement, etc." required></textarea>
+            </div>
+          </div>
+          <button type="submit" class="btn btn-gold form-submit">Send My Order Inquiry</button>
+          <p class="form-note">We typically respond within 1 business day.</p>
+          <div class="success-msg" id="successMsg">
+            ✓ Thank you! We've received your inquiry and will be in touch soon.
+          </div>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── Contact ── -->
+  <section id="contact">
+    <div class="container">
+      <h2 class="section-title reveal">Get In <span class="gold">Touch</span></h2>
+      <p class="section-sub reveal">Questions? Ready to order? Reach out — we'd love to hear from you.</p>
+      <div class="contact-card reveal">
+        <span class="contact-label">Call or Text</span>
+        <a class="contact-phone" href="tel:+15550000000">(555) 000-0000</a>
+        <span class="contact-label" style="margin-top:8px">Email</span>
+        <a class="contact-email" href="mailto:hello@twoblacktees.com">hello@twoblacktees.com</a>
+      </div>
+      <p class="contact-tagline reveal">Based locally &amp; built on quality. Every order gets our full attention.</p>
+    </div>
+  </section>
+
+  <!-- ── Footer ── -->
+  <footer>
+    <p>&copy; 2026 <strong>TWOBLACKTEES</strong>. All rights reserved. Custom Designs. Real Style.</p>
+  </footer>
+
+  <!-- ── Scripts ── -->
+  <script>
+    // Hamburger menu
+    const hamburger = document.getElementById('hamburger');
+    const mobileMenu = document.getElementById('mobileMenu');
+    hamburger.addEventListener('click', () => {
+      hamburger.classList.toggle('open');
+      mobileMenu.classList.toggle('open');
+    });
+    function closeMobile() {
+      hamburger.classList.remove('open');
+      mobileMenu.classList.remove('open');
+    }
+
+    // Scroll reveal
+    const reveals = document.querySelectorAll('.reveal');
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((e, i) => {
+        if (e.isIntersecting) {
+          setTimeout(() => e.target.classList.add('visible'), i * 60);
+          observer.unobserve(e.target);
+        }
+      });
+    }, { threshold: 0.12 });
+    reveals.forEach(el => observer.observe(el));
+
+    // Form submit
+    document.getElementById('orderForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+      const required = this.querySelectorAll('[required]');
+      let valid = true;
+      required.forEach(field => {
+        if (!field.value.trim()) {
+          field.style.borderColor = '#c0392b';
+          valid = false;
+        } else {
+          field.style.borderColor = '';
+        }
+      });
+      if (valid) {
+        document.getElementById('successMsg').style.display = 'block';
+        this.reset();
+        document.getElementById('successMsg').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+      }
+    });
+  </script>
+</body>
+</html>
